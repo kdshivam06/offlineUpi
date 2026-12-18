@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>UPI Offline Mesh — Demo</title>
+    <link rel="stylesheet" th:href="@{/css/dashboard.css}">
+</head>
+<body>
+<div class="container">
+    <header class="hero-header">
+    
+        <div class="hero-left">
+    
+            <h1>💳 Offline UPI Mesh Payment System</h1>
+    
+            <p>
+                Secure Offline Digital Payment Simulator
+            </p>
+    
+            <div class="hero-tags">
+    
+                <span>🔐 AES + RSA Encryption</span>
+    
+                <span>🌐 Mesh Network</span>
+    
+                <span>⚡ Spring Boot</span>
+    
+            </div>
+    
+        </div>
+    
+        <div class="hero-right">
+    
+            <div class="status-card">
+    
+                <span class="status-dot"></span>
+    
+                <span>SYSTEM ONLINE</span>
+    
+            </div>
+    
+        </div>
+    
+    </header>
+
+    <div class="demo-card card">
+        <h2 >🎬 Demo Flow</h2>     
+        <div>
+            <span class="step-num">1</span><strong>Compose payment</strong> (simulates sender phone)
+            <br>
+            <select id="senderVpa">
+                <option>alice@demo</option>
+                <option>bob@demo</option>
+                <option>carol@demo</option>
+            </select>
+            →
+            <select id="receiverVpa">
+                <option>bob@demo</option>
+                <option>carol@demo</option>
+                <option>alice@demo</option>
+                <option>dave@demo</option>
+            </select>
+            ₹<input type="number" id="amount" value="500" style="width: 100px">
+            PIN <input type="text" id="pin" value="1234" style="width: 80px" maxlength="4">
+            <button onclick="sendPacket()">📤 Inject into Mesh</button>
+        </div>
+
+        <div style="margin-top: 16px">
+            <span class="step-num">2</span><strong>Gossip</strong> — packets hop device-to-device
+            <button id="gossipButton" class="secondary" onclick="gossip()" disabled>🚀 Start Gossip</button>
+        </div>
+
+        <div style="margin-top: 16px">
+            <span class="step-num">3</span><strong>Bridge node walks outside, hits 4G</strong>
+            <button id="uploadButton"
+                class="secondary"
+                onclick="flushBridges()"
+                disabled>
+                📡 Upload to Backend</button>
+            <span class="small">(parallel — exercises idempotency)</span>
+        </div>
+
+        <div style="margin-top: 16px">
+            <button class="danger" onclick="resetMesh()">🗑 Reset Mesh + Cache</button>
+        </div>
+        
+    </div>
+    <!-- ===========================
+         LIVE NETWORK TOPOLOGY
+    =========================== -->
+    
+    <div class="card topology-card">
+    
+        <h2>🌐 Live Mesh Network</h2>
+    
+        <div id="mesh-topology">
+    
+            <!-- Internet -->
+            <div id="internet-node" class="internet-node">
+                ☁ Internet
+            </div>
+    
+            <!-- Bridge -->
+            <div id="bridge-node" style="padding: 25px;" class="network-node node-bridge">
+                🌐 Bridge 📱 Phone
+            </div>
+    
+            <!-- Upper Row -->
+            <div class="node-row top-row">
+    
+                <div id="stranger1-node" class="network-node">
+                    📱 Stranger 1
+                </div>
+    
+                <div id="stranger3-node" class="network-node">
+                    📱 Stranger 3
+                </div>
+    
+            </div>
+    
+            <!-- Bottom Row -->
+            <div class="node-row bottom-row">
+    
+                <div id="alice-node" class="network-node">
+                    📱 Alice
+                </div>
+    
+                <div id="stranger2-node" class="network-node">
+                    📱 Stranger 2
+                </div>
+    
+            </div>
+            <div id="packet"></div>
+        </div>
+    
+    </div>
+    <div class="grid grid-2">
+        <div class="card">
+            <h2>📱 Mesh Devices</h2>
+            <div id="devices"></div>
+        </div>
+
+        <div class="card">
+            <h2>🏦 Account Balances</h2>
+            <table id="accounts-table">
+                <thead><tr><th>VPA</th><th>Holder</th><th>Balance</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <p class="small" id="cacheInfo"></p>
+        </div>
+    </div>
+
+    <div class="card" style="margin-top: 16px">
+        <h2>📜 Transaction Ledger</h2>
+        <table id="tx-table">
+            <thead><tr>
+                <th>ID</th><th>From</th><th>To</th><th>Amount</th>
+                <th>Status</th><th>Bridge</th><th>Hops</th><th>Settled</th>
+            </tr></thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div class="card" style="margin-top: 16px">
+        <h2>🪵 Activity Log</h2>
+        <div id="log"></div>
+    </div>
+</div>
+
+<script th:src="@{/js/dashboard.js}"></script>
+</body>
+</html>

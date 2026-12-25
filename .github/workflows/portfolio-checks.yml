@@ -34,4 +34,4 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
-      - run: mvn --batch-mode test
+      - run: mvn --batch-mode -Dupi.mesh.benchmark=true test

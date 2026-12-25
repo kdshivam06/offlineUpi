@@ -31,7 +31,7 @@ class SettlementBenchmarkTest {
     private BridgeIngestionService bridge;
 
     @Test
-    void reportsSequentialBridgeIngestionLatency() {
+    void reportsSequentialBridgeIngestionLatency() throws Exception {
         String session = UUID.randomUUID().toString();
         demoService.initializeSession(session);
         long[] nanos = new long[SAMPLES];

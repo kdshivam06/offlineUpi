@@ -862,7 +862,9 @@ http://localhost:8080
 mvn test
 ```
 
-The test suite includes encryption/decryption, tampered ciphertext handling, and concurrent duplicate-delivery testing.
+The Java test class [`IdempotencyConcurrencyTest`](src/test/java/com/demo/upimesh/IdempotencyConcurrencyTest.java) covers encryption/decryption round-trip, tampered ciphertext rejection, and settlement checks when **three concurrent deliveries** submit the same simulated packet. The tests require the configured database. These are correctness checks and do not establish settlement throughput.
+
+For a local benchmark, record the database profile, number of virtual devices and hops, delivery concurrency, median and p95 settlement latency, and completed/duplicate/failed outcomes. Separate routing time from ingestion and start timing from the same point in every comparison.
 
 ---
 

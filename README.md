@@ -864,7 +864,15 @@ mvn test
 
 The Java test class [`IdempotencyConcurrencyTest`](src/test/java/com/demo/upimesh/IdempotencyConcurrencyTest.java) covers encryption/decryption round-trip, tampered ciphertext rejection, and settlement checks when **three concurrent deliveries** submit the same simulated packet. The tests require the configured database. These are correctness checks and do not establish settlement throughput.
 
-For a local benchmark, record the database profile, number of virtual devices and hops, delivery concurrency, median and p95 settlement latency, and completed/duplicate/failed outcomes. Separate routing time from ingestion and start timing from the same point in every comparison.
+## Bridge ingestion benchmark
+
+A [GitHub Actions run](https://github.com/kdshivam06/offlineUpi/actions/runs/51761160874) on `ubuntu-latest` with Java 17 and a MySQL 8 service measured **11.8 ms median** and **15.9 ms p95** across 100 sequential successful settlements after 20 warm-up iterations. The timer starts at the in-process bridge ingestion call and includes decryption and database settlement. Packet creation, simulated routing, and HTTP are outside the measured interval. This is one CI run on shared hardware.
+
+Reproduce against a disposable MySQL database with the environment variables above.
+
+```bash
+mvn -Dupi.mesh.benchmark=true -Dtest=SettlementBenchmarkTest test
+```
 
 ---
 
